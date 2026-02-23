@@ -1,0 +1,21 @@
+/* ==========================
+   TABLET (600px+)
+========================== */
+@media (min-width: 600px) {
+    .episodes-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================
+   DESKTOP (900px+)
+========================== */
+@media (min-width: 900px) {
+    .episodes-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .logo h1 {
+        font-size: 32px;
+    }
+}
