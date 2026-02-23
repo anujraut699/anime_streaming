@@ -12,8 +12,8 @@ const episodes = [
         episode: 1,
         episodeName: "Enter Naruto Uzumaki",
         type: "Sub",
-        poster: "assets/images/posters/naruto.jpg",
-        video: "assets/videos/naruto-ep1-sub.mp4"
+        poster: "assets/images/posters/NarutoCoverTankobon1.jpg",
+        video: "assets/videos/Anime That Don't Waste Your Time. - Gigguk (360p, h264).mp4"
     },
     {
         id: 2,
