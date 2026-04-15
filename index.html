@@ -8,6 +8,7 @@
     <!-- CSS -->
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/responsive.css">
+     <link rel="stylesheet" href="assets/css/player.css">
 </head>
 
 <body>
@@ -17,8 +18,33 @@
         <div class="logo">
             <h1>Only <span>Anime</span></h1>
         </div>
+
+        <div class="search-box">
+    
     </header>
 
+    <!-- ================= SEARCH ================= -->
+<section class="search-section">
+
+    <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+
+        <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search anime or episode..."
+        >
+
+        <button id="clearBtn">❌</button>
+    </div>
+
+
+</section>
+
+<!-- NO RESULTS -->
+<p id="noResults" style="display:none; text-align:center; margin-top:10px;">
+    No results found 😢
+</p>
 
     <!-- ================= CONTINUE WATCHING ================= -->
     <section class="continue-section">
@@ -29,13 +55,14 @@
     </section>
 
 
+        <a href="https://www.profitablecpmratenetwork.com/rip40krez?key=26676c5beffc8af31d7d8d9fa028228c">
+  <button class="btn-3d">▶ Continue Watching </button>
+</a>
     <!-- ================= EPISODES GRID ================= -->
-    <section class="episodes-section">
-        <h2>All Episodes</h2>
-        <div class="episodes-container" id="episodesContainer">
-            <!-- Episode cards will be inserted here -->
-        </div>
-    </section>
+    <section class="anime-section">
+    <h2>Browse Anime</h2>
+    <div class="anime-container" id="animeContainer"></div>
+</section>
 
 
     <!-- ================= FOOTER ================= -->
@@ -45,6 +72,8 @@
 
 
     <!-- JavaScript -->
+   
+
     <script src="assets/js/data.js"></script>
     <script src="assets/js/main.js"></script>
 

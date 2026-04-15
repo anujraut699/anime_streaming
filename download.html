@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Download Episode</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0B0F1A;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+
+        .box {
+            text-align: center;
+            margin-top:50px;
+        }
+
+        h1 {
+            color: #FF92A8;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        button {
+            display: none;
+            margin: 10px;
+            padding: 14px 28px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #FF92A8, #8A2BE2);
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+ <script src="https://pl28983229.profitablecpmratenetwork.com/f8/5a/10/f85a10d1ffc45d84b3183a11f700635a.js"></script>
+
+ 
+    <div style="display:flex; flex-direction:column; align-items:center;">
+
+    <!-- DOWNLOAD BOX -->
+    <div class="box" style="text-align:center;">
+        <h1 id="title">Preparing Download...</h1>
+        <p id="statusText">Generating link... Please wait 5 seconds</p>
+
+        <button id="videoDownloadBtn" style="display:none;">⬇ Download Episode</button>
+        <button id="subtitleDownloadBtn" style="display:none;">📄 Download Subtitles</button>
+    </div>
+
+    <!-- AD BELOW -->
+    <div style="margin-top:20px;">
+        <script>
+          atOptions = {
+            'key' : '043c2169001296a7dfd884daeab04056',
+            'format' : 'iframe',
+            'height' : 60,
+            'width' : 468,
+            'params' : {}
+          };
+        </script>
+        <script src="https://www.highperformanceformat.com/043c2169001296a7dfd884daeab04056/invoke.js"></script>
+    </div>
+
+</div>
+    <script>
+        const episode = JSON.parse(localStorage.getItem("currentEpisode"));
+
+        const title = document.getElementById("title");
+        const statusText = document.getElementById("statusText");
+
+        const videoBtn = document.getElementById("videoDownloadBtn");
+        const subBtn = document.getElementById("subtitleDownloadBtn");
+
+        if (!episode) {
+            window.location.href = "index.html";
+        }
+
+        title.textContent = `${episode.title} - S${episode.season}E${episode.episode}`;
+
+        // ===============================
+        // 5 SECOND COUNTDOWN
+        // ===============================
+        let timeLeft = 5;
+
+        const interval = setInterval(() => {
+            statusText.textContent = `Generating link... ${timeLeft}s`;
+            timeLeft--;
+
+            if (timeLeft < 0) {
+                clearInterval(interval);
+
+                statusText.textContent = "Download Ready ✅";
+
+                // Show buttons
+                videoBtn.style.display = "inline-block";
+                subBtn.style.display = "inline-block";
+            }
+
+        }, 1000);
+
+        // ===============================
+        // DOWNLOAD VIDEO
+        // ===============================
+        videoBtn.addEventListener("click", () => {
+            const link = document.createElement("a");
+            link.href = episode.video;
+            link.setAttribute("download", `${episode.title}-E${episode.episode}.mp4`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+        // ===============================
+        // DOWNLOAD SUBTITLE
+        // ===============================
+        subBtn.addEventListener("click", () => {
+
+            if (!episode.subtitles) {
+                alert("Subtitle not available");
+                return;
+            }
+
+            const link = document.createElement("a");
+            link.href = episode.subtitles;
+            link.setAttribute("download", `${episode.title}-E${episode.episode}.vtt`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+
+    </script>
+
+</body>
+</html>

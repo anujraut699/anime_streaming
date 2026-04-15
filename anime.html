@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Anime Details</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <button onclick="goBack()">⬅ Back</button>
+        <h1 id="animeTitle"></h1>
+    </header>
+
+    <!-- ANIME INFO -->
+    <section class="anime-info">
+        <img id="animePoster">
+        <p id="animeGenre"></p>
+    </section>
+<!-- SEARCH + FILTER -->
+<section class="search-section">
+
+    <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+
+        <input 
+            type="text" 
+            id="episodeSearch" 
+            placeholder="Search episode..."
+        >
+
+        <button id="clearEpisodeBtn">❌</button>
+    </div>
+
+    <div class="filter-buttons">
+        <button class="filter-btn active" data-type="all">All</button>
+        <button class="filter-btn" data-type="Sub">Sub</button>
+        <button class="filter-btn" data-type="Dub">Dub</button>
+    </div>
+
+</section>
+
+<p id="noEpisodeResults" style="display:none; text-align:center;">
+    No episodes found 😢
+</p>
+    <!-- EPISODES -->
+    <section>
+        <h2>Episodes</h2>
+        <div id="episodesContainer"></div>
+    </section>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/anime.js"></script>
+
+</body>
+</html>

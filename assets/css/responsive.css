@@ -5,6 +5,7 @@
     .episodes-container {
         grid-template-columns: repeat(2, 1fr);
     }
+     
 }
 
 /* ==========================
@@ -18,4 +19,5 @@
     .logo h1 {
         font-size: 32px;
     }
+  
 }
